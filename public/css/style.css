@@ -1,123 +1,255 @@
-body{
-    font-family: "Plus Jakarta Sans", sans-serif !important;
-    display: flex ;
-    flex-direction: column;
-    min-height: 100hv;
+/* ========================================
+   BRAND IDENTITY: MODERN MINIMALIST TECH-FOCUSED
+   For Digital Nomads & Remote Workers
+   ======================================== */
 
+:root {
+  /* COLOR PALETTE - Deep Indigo & Charcoal (Professional SaaS Vibe) */
+  --color-primary: #4F46E5; /* Deep Indigo - Brand Primary */
+  --color-primary-dark: #4338CA;
+  --color-secondary: #64748B; /* Slate Gray - Neutral */
+  --color-accent: #06B6D4; /* Cyan - Tech Accent */
+  --color-background: #F8FAFC; /* Near White - Clean BG */
+  --color-surface: #FFFFFF; /* White - Cards */
+  --color-text-primary: #1E293B; /* Slate 800 - Headings */
+  --color-text-secondary: #64748B; /* Slate 500 - Body */
+  --color-border: #E2E8F0; /* Slate 200 - Borders */
+  --color-success: #10B981; /* Emerald Green - Verified */
+  --color-warning: #F59E0B; /* Amber - Warning */
+  --color-danger: #EF4444; /* Red - Error */
+  /* TYPOGRAPHY */
+  --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  /* SPACING & BORDER RADIUS */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary) !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
 .container {
-    flex: 1;
-
+  flex: 1;
 }
 
-/* Nav Bar */
-.navbar{
-    height: 5rem ;
-    background-color: white;
+/* ========================================
+   NAVIGATION BAR
+   ======================================== */
+.navbar {
+  height: 4.5rem;
+  background-color: var(--color-surface) !important;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
 }
+
 .fa-compass {
-    color: #fe424d;
-    font-size: 2rem;
+  color: var(--color-primary) !important;
+  font-size: 1.75rem;
 }
+
 .nav-link {
-    color: #222222 !important;
+  color: var(--color-text-secondary) !important;
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
- 
-/* footer styling */
+
+.nav-link:hover {
+  color: var(--color-primary) !important;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
 .f-info-links a {
-    text-decoration: none;
-    color: #222222;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
 }
-/* footer information jo link ke form me hain uski */
-.f-info-links a:hover{
-    text-decoration: underline;
+
+.f-info-links a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
 }
-/* sabhi ke liye same rakh raha hu */
-.f-info-links , 
-.f-info-socials ,
+
+.f-info-links,
+.f-info-socials,
 .f-info-brand {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    vertical-align: middle;
-    justify-content: center;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  vertical-align: middle;
+  justify-content: center;
 }
 
-/* this is for footer social media icon */
 .f-info-social i {
-    margin-right: 1rem;
-    font-size: 1.2rem;
+  margin-right: 1rem;
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
 }
 
-/* footer info */
-.f-info{
-    display: flex;
-    text-align: center;
-    background-color: #ebebeb;
-    height: 8rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    justify-items: space-evenly;
+.f-info-social i:hover {
+  color: var(--color-primary);
 }
 
-/* styling for cards */
-.listing-card{
-    border: none !important;
-    margin-bottom: 2rem;
+.f-info {
+  display: flex;
+  text-align: center;
+  background-color: var(--color-surface);
+  height: 8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  justify-items: space-evenly;
+  border-top: 1px solid var(--color-border);
 }
+
+/* ========================================
+   LISTING CARDS
+   ======================================== */
+.listing-card {
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-lg) !important;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.listing-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
 .card-img-top {
-    border-radius: 1rem !important;
-    width:  100% !important;
-    object-fit:cover !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  aspect-ratio: 4 / 3;
 }
 
-/* text part  */
-.card-body  {
-    padding: 0 !important;
+.card-body {
+  padding: 1rem !important;
 }
+
 .card-text p {
-    font-weight: 400 !important;
-    font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 400 !important;
+  font-family: var(--font-primary);
+  color: var(--color-text-secondary);
 }
 
 .listing-link {
-    text-decoration: none;
+  text-decoration: none;
+  color: inherit;
 }
 
-/* card hovour effects */
+/* Card Hover Effects - Subtle & Professional */
 .card-img-overlay {
-    opacity: 0;
+  opacity: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.1) 0%, transparent 50%);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
+
 .card-img-overlay:hover {
-    opacity: 0.3;
-    background: rgb(255, 255, 255);
+  opacity: 1;
 }
-/* color the add btn  on new page*/
-.add-btn {
-    background-color: #fe424d !important;
-    border: none !important;
-}
+
+/* ========================================
+   BUTTONS - REBRANDED FROM PINK TO INDIGO
+   ======================================== */
+.add-btn,
 .edit-btn {
-    background: #fe424d !important;
-    border: none !important;
+  background-color: var(--color-primary) !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md) !important;
+  transition: all 0.2s ease;
 }
 
-/* show page image  */
+.add-btn:hover,
+.edit-btn:hover {
+  background-color: var(--color-primary-dark) !important;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline-dark {
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--color-background);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ========================================
+   SHOW PAGE
+   ======================================== */
 .show-img {
-    height: 30vh;
+  height: 50vh;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
 }
+
 .btns {
-    display: flex;
+  display: flex;
+  gap: 1rem;
 }
 
-.show-card{
-    padding-left: 0;
-    padding-right: 0;
+.show-card {
+  padding-left: 0;
+  padding-right: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
 }
 
+/* ========================================
+   MAP
+   ======================================== */
 #map {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+/* ========================================
+   AI TRUTH SCORE BADGE
+   ======================================== */
+.ai-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-success);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
 }

@@ -2,8 +2,6 @@ const { required } = require("joi");
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 const Review = require("./review.js");
-const { type } = require("os");
-
 
 const listingSchema = new Schema({
   title: {
@@ -27,6 +25,30 @@ const listingSchema = new Schema({
   country:{
     type: String,
     required: true,
+  },
+  // NEW: Digital Nomad & Work-Friendly Fields
+  internetSpeed: {
+    type: String,
+    enum: ["Slow (<10 Mbps)", "Average (10-50 Mbps)", "Fast (50-100 Mbps)", "Ultra Fast (>100 Mbps)"],
+  },
+  workspaceType: {
+    type: String,
+    enum: ["None", "Desk only", "Private Office", "Co-working Space", "Dedicated Home Office"],
+    default: "None",
+  },
+  // NEW: AI Truth Score Fields
+  aiTruthScore: {
+    type: Number,
+    min: 0,
+    max: 100,
+    default: null,
+  },
+  aiAuditDate: {
+    type: Date,
+  },
+  aiVerified: {
+    type: Boolean,
+    default: false,
   },
   reviews: [
     {
