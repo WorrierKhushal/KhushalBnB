@@ -6,6 +6,13 @@ const {listingSchema} = require("../schema.js");
 
 module.exports.index = async (req, res) => {
   const allListings = await Listing.find({});
+  
+  // Check if request accepts JSON (for React API calls)
+  if (req.accepts('json') || req.query.format === 'json') {
+    return res.json(allListings);
+  }
+  
+  // Otherwise, render EJS template (backwards compatibility)
   return res.render("listings/index", { allListings });
 };
 
@@ -51,7 +58,13 @@ module.exports.showListing = async (req, res) => {
     req.flash("error", "Listing you requested for does not exits");
     return res.redirect("/listings");
   }
-  console.log(listing);
+
+  // Check if request accepts JSON (for React API calls)
+  if (req.accepts('json') || req.query.format === 'json') {
+    return res.json(listing);
+  }
+
+  // Otherwise, render EJS template (backwards compatibility)
   return res.render("listings/show", { listing });
 };
 

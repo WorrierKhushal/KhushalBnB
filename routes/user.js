@@ -26,6 +26,18 @@ router.route("/login")
 // logout
 router.get("/logout", userController.logout);
 
+// API endpoint to get current user (for React AuthContext)
+router.get("/api/user/current", (req, res) => {
+  if (req.user) {
+    return res.json({
+      _id: req.user._id,
+      username: req.user.username,
+      email: req.user.email
+    });
+  }
+  return res.status(401).json({ error: 'Not authenticated' });
+});
+
 module.exports = router;
 
 
