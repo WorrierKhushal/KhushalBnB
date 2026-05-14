@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer style={{ marginTop: 'auto' }}>
       <div className="f-info">
-        <div className="f-info-socials">
+        <div className="f-info-social">
           <i className="fa-brands fa-square-instagram" style={{ fontSize: '1.5rem', color: 'var(--color-text-secondary)', marginRight: '1rem' }}></i>
           <i className="fa-brands fa-square-facebook" style={{ fontSize: '1.5rem', color: 'var(--color-text-secondary)', marginRight: '1rem' }}></i>
           <i className="fa-brands fa-square-twitter" style={{ fontSize: '1.5rem', color: 'var(--color-text-secondary)', marginRight: '1rem' }}></i>
